@@ -1,1 +1,51 @@
+package model;
 
+public class mobil{
+    private int kategori;
+    private String plat;
+
+    public mobil (int kategori, String plat){
+        this.kategori = kategori;
+        this.plat = plat;
+    }
+
+// tambahkan kategori dan harganya
+
+    public String getkategori(){
+        return switch (kategori){
+            case 1 -> "kecil";
+            case 2 -> "sedang";
+            case 3 -> "besar";
+            default -> "nomernya gaada";
+        };
+    };
+
+
+
+    public int gethargacuci(){
+    return switch(kategori){
+        case 1 -> 20000;
+        case 2 -> 30000;
+        case 3 -> 50000; 
+        default -> 0; 
+        };
+
+    };
+
+    
+
+
+
+
+
+
+
+// ----------------------------------
+    public String getplat(){
+        return plat;
+    }
+    public void setkategori(int kategori){
+       this.kategori = kategori;
+    } 
+
+}
