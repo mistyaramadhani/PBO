@@ -1,0 +1,88 @@
+import java.util.scanner;
+public class SistemCuciMobil {
+
+    // 1. Function dengan parameter untuk menghitung total biaya cuci mobil
+    public static double hitungTotalBiaya(String paket, boolean isiInterior) {
+        double hargaDasar = 0;
+
+        // Penentuan harga berdasarkan paket yang dipilih
+        if (paket.equalsIgnoreCase("Reguler")) {
+            hargaDasar = 30000;
+        } else if (paket.equalsIgnoreCase("Express")) {
+            hargaDasar = 45000;
+        } else if (paket.equalsIgnoreCase("Premium")) {
+            hargaDasar = 60000;
+        } 
+
+        // Biaya tambahan jika memilih layanan interior
+        if (isiInterior) {
+            hargaDasar += 15000;
+        }
+
+        return hargaDasar;
+    }
+
+    // 2. Function dengan parameter untuk proses pendaftaran pelanggan
+    public static void daftarkanPelanggan(String nama, String platNomor, String jenisMobil) {
+        System.out.println("\n--- DATA PENDAFTARAN BERHASIL ---");
+        System.out.println("Nama Pelanggan : " + nama);
+        System.out.println("Plat Nomor     : " + platNomor);
+        System.out.println("Jenis Mobil    : " + jenisMobil);
+    }
+
+    // 3. Function dengan parameter untuk menghitung dan menampilkan kembalian pembayaran
+    public static void prosesPembayaran(double totalBiaya, double uangBayar) {
+        System.out.println("\n--- RINCIAN PEMBAYARAN ---");
+        System.out.println("Total Biaya : Rp " + totalBiaya);
+        System.out.println("Uang Dibayar: Rp " + uangBayar);
+
+        if (uangBayar >= totalBiaya) {
+            double kembalian = uangBayar - totalBiaya;
+            System.out.println("Kembalian   : Rp " + kembalian);
+            System.out.println("Status      : PEMBAYARAN LUNAS");
+        } else {
+            double kurang = totalBiaya - uangBayar;
+            System.out.println("Status      : Uang kurang Rp " + kurang);
+        }
+    }
+
+    // Main Method (Awal Program Dijalankan)
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("=== SISTEM CUCI MOBIL CARWASH ===");
+        
+        // Input Pendaftaran
+        System.out.print("Masukkan Nama Pelanggan: ");
+        String nama = input.nextLine();
+        
+        System.out.print("Masukkan Plat Nomor    : ");
+        String plat = input.nextLine();
+        
+        System.out.print("Masukkan Jenis Mobil   : ");
+        String jenis = input.nextLine();
+
+        // Pemanggilan Function daftarkanPelanggan
+        daftarkanPelanggan(nama, plat, jenis);
+
+        // Input Pilihan Layanan
+        System.out.println("\nPilih Paket (Reguler / Express / Premium): ");
+        String paket = input.nextLine();
+
+        System.out.print("Tambah Cuci Interior? (true/false): ");
+        boolean interior = input.nextBoolean();
+
+        // Pemanggilan Function hitungTotalBiaya (Mengembalikan nilai/return value)
+        double total = hitungTotalBiaya(paket, interior);
+        System.out.println("Total yang harus dibayar: Rp " + total);
+
+        // Input Pembayaran
+        System.out.print("\nMasukkan Jumlah Uang Bayar: Rp ");
+        double bayar = input.nextDouble();
+
+        // Pemanggilan Function prosesPembayaran
+        prosesPembayaran(total, bayar);
+
+        //input.close(); 
+    }
+}
