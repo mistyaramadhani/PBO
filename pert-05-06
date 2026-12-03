@@ -1,0 +1,228 @@
+package pbo;
+
+import java.util.Scanner;
+import java.util.ArrayList;
+
+// CLASS MODEL - ENCAPSULATION
+class CarWashModel {
+
+    public String memberName;
+    public String carBrand;
+    public String bookingSchedule;
+    public String paymentMethod;
+    public int totalPrice; 
+     
+
+// CONSTRUCTOR 
+    public CarWashModel(String memberName, String carBrand, String bookingSchedule, String paymentMethod, int totalPrice) {
+        this.memberName = memberName;
+        this.carBrand = carBrand;
+        this.bookingSchedule = bookingSchedule;
+        this.paymentMethod = paymentMethod;
+        this.totalPrice = totalPrice;
+    } 
+    
+    // GETTER
+    public String MemberName() {
+        return memberName;
+    }
+
+    public String CarBrand() {
+        return carBrand;
+    }
+        
+    public String BookingSchedule() {
+        return bookingSchedule;
+    }
+
+    public String PaymentMethod() {
+        return paymentMethod;
+    }
+
+    public int TotalPrice() {
+        return totalPrice;
+    }
+}
+
+// CLASS SERVICE - METHOD DAN LOGIKA
+class CarWashService {
+
+    public int hargaCuci(int carChoice) {
+        switch (carChoice) {
+            case 1: return 45000;
+            case 2: return 60000;
+            case 3: return 70000;
+            case 4: return 85000;
+            case 5: return 90000;
+            case 6: return 95000;
+            default: return 0;
+        }
+    } 
+
+        
+    
+    public String CarBrandName(int carChoice) {
+        switch (carChoice) {
+            case 1: return "Honda Brio";
+            case 2: return "Toyota Avanza";
+            case 3: return "Honda Civic";
+            case 4: return "Toyota Fortuner";
+            case 5: return "Mitsubishi Pajero";
+            case 6: return "Mazda";
+            default: return "Tidak Valid";
+        }
+    }
+}
+
+// CLASS UTAMA
+public class PBO { 
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        CarWashService service = new CarWashService();
+
+        ArrayList<CarWashModel> daftarTransaksi = new ArrayList<>();
+
+        int menu = 0;
+
+        do { 
+            System.out.println("\n==================================");
+            System.out.println("       SISTEM CAR WASH MISTYA     ");
+            System.out.println("==================================");
+            System.out.println("1. Tambah Transaksi");
+            System.out.println("2. Lihat Riwayat Transaksi");
+            System.out.println("3. Keluar");
+            System.out.println("==================================");
+            System.out.print("Pilih Menu (1-3): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Masukkan angka 1-3!");
+                scanner.nextLine();
+                continue;
+            }
+        
+            menu = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (menu) {
+
+                case 1:
+                    System.out.println("\n--- INPUT DATA CAR WASH ---");
+
+                    System.out.print("Nama Pelanggan: ");
+                    String namaPelanggan = scanner.nextLine();
+
+                    System.out.println("\nDAFTAR MOBIL:");
+                    System.out.println("1. Honda Brio - Rp 45.000");
+                    System.out.println("2. Toyota Avanza - Rp 60.000");
+                    System.out.println("3. Honda Civic - Rp 70.000");
+                    System.out.println("4. Toyota Fortuner - Rp 85.000");
+                    System.out.println("5. Mitsubishi Pajero - Rp 90.000");
+                    System.out.println("6. Mazda - Rp 95.000");
+
+                    System.out.print("Pilih Mobil (1-6): ");
+
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Pilihan mobil harus angka!");
+                        scanner.nextLine();
+                        break;
+                    }
+
+                    int pilihanMobil = scanner.nextInt();
+                    scanner.nextLine();
+
+                    int harga = service.hargaCuci(pilihanMobil);
+                    String merekMobil = service.CarBrandName(pilihanMobil);
+
+                    if (harga == 0) {
+                        System.out.println("Pilihan mobil tidak valid!");
+                        break;
+                    }
+
+                    System.out.print("Jadwal Booking (Contoh: Besok 10:00): ");
+                    String jadwal = scanner.nextLine();
+
+                    System.out.println("\nMETODE PEMBAYARAN:");
+                    System.out.println("1. Cash");
+                    System.out.println("2. QRIS");
+                    System.out.print("Pilih Pembayaran (1-2): ");
+
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Pilihan pembayaran harus angka!");
+                        scanner.nextLine();
+                        break;
+                    }
+
+                    int pilihanBayar = scanner.nextInt();
+                    scanner.nextLine();
+
+                    String pembayaran;
+
+                    if (pilihanBayar == 1) {
+                        pembayaran = "Cash";
+                    } else if (pilihanBayar == 2) {
+                        pembayaran = "QRIS";
+                    } else {
+                        System.out.println("Pembayaran tidak valid!");
+                        break;
+                    }
+
+                    // MEMBUAT OBJECT TRANSAKSI 
+                    CarWashModel transaksi = new CarWashModel(
+                            namaPelanggan,
+                            merekMobil,
+                            jadwal,
+                            pembayaran,
+                            harga
+                    );
+
+                    // MENYIMPAN TRANSAKSI KE ARRAYLIST
+                    daftarTransaksi.add(transaksi);
+
+                    // CETAK STRUK
+                    System.out.println("\n========== STRUK TRANSAKSI ==========");
+                    System.out.println("Nama     : " + transaksi.MemberName());
+                    System.out.println("Mobil    : " + transaksi.CarBrand());
+                    System.out.println("Harga    : Rp " + transaksi.TotalPrice());
+                    System.out.println("Jadwal   : " + transaksi.BookingSchedule());
+                    System.out.println("Bayar    : " + transaksi.PaymentMethod());
+                    System.out.println("Status   : BERHASIL BOOKING");
+                    System.out.println("=====================================");
+
+                    System.out.println("Transaksi berhasil disimpan!");
+                    break;
+                case 2:
+                    System.out.println("\n===== RIWAYAT TRANSAKSI =====");
+
+                    if (daftarTransaksi.isEmpty()) {
+                        System.out.println("Belum ada transaksi.");
+                    } else {
+                        int nomor = 1;
+
+                        for (CarWashModel data : daftarTransaksi) {
+                            System.out.println("\nTransaksi #" + nomor);
+                            System.out.println("Nama    : " + data.MemberName());
+                            System.out.println("Mobil   : " + data.CarBrand());
+                            System.out.println("Harga   : Rp " + data.TotalPrice());
+                            System.out.println("Jadwal  : " + data.BookingSchedule());
+                            System.out.println("Bayar   : " + data.PaymentMethod());
+
+                            nomor++;
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("\nTerima kasih!");
+                    System.out.println("Program Car Wash ditutup.");
+                    break;
+
+                default:
+                    System.out.println("Menu tidak tersedia!");
+            }
+
+        } while (menu != 3);
+        scanner.close();
+    }
+} 
