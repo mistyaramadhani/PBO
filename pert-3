@@ -1,0 +1,179 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class controlstatment {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        ArrayList<String> namaMember = new ArrayList<>();
+        ArrayList<String> tierMember = new ArrayList<>();
+        ArrayList<Double> diskonMember = new ArrayList<>();
+        ArrayList<String> riwayat = new ArrayList<>();
+
+        int menu = 0;
+        System.out.println("Selamat datang di Bilas Carwash!");
+
+        while (menu != 4) {
+            System.out.println("\n===== MENU UTAMA =====");
+            System.out.println("1. Daftar Member");
+            System.out.println("2. Cuci Mobil");
+            System.out.println("3. Lihat Riwayat");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih menu: ");
+
+            menu = input.nextInt();
+            input.nextLine();
+
+            switch (menu) {
+                case 1:
+                    System.out.println("\n===== DAFTAR MEMBER =====");
+                    System.out.print("Nama pelanggan: ");
+                    String namaBaru = input.nextLine().trim();
+
+                    if (namaBaru.isEmpty()) {
+                        System.out.println("Nama tidak boleh kosong!");
+                        break;
+                    }
+
+                    System.out.println("1. Silver (5%)");
+                    System.out.println("2. Gold (10%)");
+                    System.out.println("3. Platinum (15%)");
+                    System.out.print("Pilih member: ");
+                    int pilihanMember = input.nextInt();
+                    input.nextLine();
+
+                    String tierBaru = "";
+                    double diskonBaru = 0.0;
+
+                    if (pilihanMember == 1) {
+                        tierBaru = "Silver";
+                        diskonBaru = 0.05;
+                    } else if (pilihanMember == 2) {
+                        tierBaru = "Gold";
+                        diskonBaru = 0.10;
+                    } else if (pilihanMember == 3) {
+                        tierBaru = "Platinum";
+                        diskonBaru = 0.15;
+                    } else {
+                        System.out.println("Pilihan member tidak valid!");
+                        break;
+                    }
+
+                    int indexSudahAda = -1;
+                    for (int i = 0; i < namaMember.size(); i++) {
+                        if (namaMember.get(i).equalsIgnoreCase(namaBaru)) {
+                            indexSudahAda = i;
+                            break;
+                        }
+                    }
+
+                    if (indexSudahAda != -1) {
+                        namaMember.set(indexSudahAda, namaBaru);
+                        tierMember.set(indexSudahAda, tierBaru);
+                        diskonMember.set(indexSudahAda, diskonBaru);
+                        System.out.println("Data member diperbarui menjadi " + tierBaru + "!");
+                    } else {
+                        namaMember.add(namaBaru);
+                        tierMember.add(tierBaru);
+                        diskonMember.add(diskonBaru);
+                        System.out.println("Pendaftaran berhasil!");
+                    }
+
+                    System.out.println("Nama   : " + namaBaru);
+                    System.out.println("Member : " + tierBaru);
+                    break;
+
+                case 2:
+                    System.out.println("\n===== CUCI MOBIL =====");
+                    System.out.print("Nama pelanggan: ");
+                    String namaPelanggan = input.nextLine().trim();
+
+                    String statusMember = "Non-Member";
+                    double persenDiskon = 0.0;
+
+                    for (int i = 0; i < namaMember.size(); i++) {
+                        if (namaMember.get(i).equalsIgnoreCase(namaPelanggan)) {
+                            statusMember = tierMember.get(i);
+                            persenDiskon = diskonMember.get(i);
+                            break;
+                        }
+                    }
+
+                    System.out.println("Status member: " + statusMember);
+                    System.out.println("1. City Car / Hatchback (Rp35.000)");
+                    System.out.println("2. SUV / MPV (Rp45.000)");
+                    System.out.println("3. Double Cabin / Big SUV (Rp55.000)");
+                    System.out.print("Pilih kategori mobil: ");
+                    int kategori = input.nextInt();
+
+                    if (kategori < 1 || kategori > 3) {
+                        System.out.println("Kategori tidak tersedia!");
+                        input.nextLine();
+                        break;
+                    }
+
+                    System.out.print("Jumlah mobil: ");
+                    int jumlahMobil = input.nextInt();
+                    input.nextLine();
+
+                    if (jumlahMobil <= 0) {
+                        System.out.println("Jumlah mobil harus lebih dari 0!");
+                        break;
+                    }
+
+                    int hargaCuci = 0;
+                    String jenisMobil = "";
+
+                    if (kategori == 1) {
+                        hargaCuci = 35000;
+                        jenisMobil = "City Car / Hatchback";
+                    } else if (kategori == 2) {
+                        hargaCuci = 45000;
+                        jenisMobil = "SUV / MPV";
+                    } else if (kategori == 3) {
+                        hargaCuci = 55000;
+                        jenisMobil = "Double Cabin / Big SUV";
+                    }
+
+                    int totalHarga = hargaCuci * jumlahMobil;
+                    double totalBayar = totalHarga - (totalHarga * persenDiskon);
+
+                    System.out.println("\n===== STRUK CARWASH =====");
+                    System.out.println("Nama        : " + namaPelanggan);
+                    System.out.println("Member      : " + statusMember);
+                    System.out.println("Kategori    : " + jenisMobil);
+                    System.out.println("Jumlah      : " + jumlahMobil);
+                    System.out.println("Harga satuan: Rp" + hargaCuci);
+                    System.out.println("Total harga : Rp" + totalHarga);
+                    System.out.println("Diskon      : " + (int) (persenDiskon * 100) + "%");
+                    System.out.println("Total bayar : Rp" + totalBayar);
+
+                    String catatan = namaPelanggan + " | " + jenisMobil + " | " + jumlahMobil + " mobil | Rp" + totalBayar;
+                    riwayat.add(catatan);
+                    System.out.println("Transaksi berhasil!");
+                    break;
+
+                case 3:
+                    System.out.println("\n===== RIWAYAT TRANSAKSI =====");
+                    if (riwayat.isEmpty()) {
+                        System.out.println("Belum ada transaksi.");
+                    } else {
+                        for (String item : riwayat) {
+                            System.out.println(item);
+                        }
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Terima kasih!");
+                    break;
+
+                default:
+                    System.out.println("Menu tidak tersedia!");
+                    break;
+            }
+        }
+
+        input.close();
+    }
+}
